@@ -220,9 +220,8 @@ export default function ProjectsSection() {
                         <span className="h-px w-8 bg-white/75" />
                       </div>
 
-                      <Link
-                        href={project.href}
-                        className="mt-3 block max-w-[260px] outline-none focus-visible:ring-2 focus-visible:ring-white"
+                      <div
+                        className="mt-3 cursor-pointer block max-w-[260px] outline-none focus-visible:ring-2 focus-visible:ring-white"
                         aria-label={`View ${project.title} in ${project.location}`}
                         tabIndex={setIndex === 0 ? undefined : -1}
                       >
@@ -241,7 +240,7 @@ export default function ProjectsSection() {
                         <span className="mt-4 inline-flex text-[#26382D] transition-transform duration-300 group-hover:translate-x-2">
                           <FaLongArrowAltRight size={21} strokeWidth={1.5} />
                         </span>
-                      </Link>
+                      </div>
 
                       <div className="absolute bottom-7 right-6 hidden translate-y-2 text-right opacity-0 transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100 lg:block">
                         <p className="text-[9px] uppercase tracking-[0.2em] text-white/70">
