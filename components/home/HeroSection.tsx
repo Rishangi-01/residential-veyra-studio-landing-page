@@ -230,7 +230,7 @@ export default function HeroSection() {
           transition={{ duration: 0.7, delay: 0.25 }}
           className="grid min-w-0 grid-cols-1 overflow-hidden bg-[#1d1d1d] text-white shadow-xl sm:grid-cols-[0.9fr_1.1fr] lg:grid-cols-[0.95fr_1.75fr]"
         >
-          <div className="relative min-h-[210px] overflow-hidden border-l-[6px] border-[#26382D] sm:min-h-[220px] lg:min-h-[165px]">
+          <div className="mt-3 lg:mt-0 relative min-h-[150px] lg:min-h-[210px] overflow-hidden border-l-[6px] border-[#26382D] sm:min-h-[220px] lg:min-h-[165px]">
             <AnimatePresence mode="wait">
               <motion.div
                 key={`featured-${current}`}
