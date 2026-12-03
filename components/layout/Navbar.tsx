@@ -1,17 +1,10 @@
-
 "use client";
 
 import { useState, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import {
-  ArrowDownRight,
-  ArrowRight,
-  ChevronDown,
-  Menu,
-  X,
-} from "lucide-react";
+import { ArrowDownRight, ArrowRight, ChevronDown, Menu, X } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import { navbarData } from "../../data";
 
@@ -28,9 +21,7 @@ export default function Navbar() {
 
   // Detect active section using IntersectionObserver
   useEffect(() => {
-    const sectionLinks = navigation.filter(
-      (item) => item.href.startsWith("#")
-    );
+    const sectionLinks = navigation.filter((item) => item.href.startsWith("#"));
 
     if (!sectionLinks.length) return;
 
@@ -44,10 +35,7 @@ export default function Navbar() {
       (entries) => {
         const visibleSections = entries
           .filter((entry) => entry.isIntersecting)
-          .sort(
-            (a, b) =>
-              b.intersectionRatio - a.intersectionRatio
-          );
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
 
         if (visibleSections.length > 0) {
           setActiveSection(`#${visibleSections[0].target.id}`);
@@ -57,7 +45,7 @@ export default function Navbar() {
         root: null,
         rootMargin: "-15% 0px -65% 0px",
         threshold: [0, 0.1, 0.25, 0.5, 0.75, 1],
-      }
+      },
     );
 
     sections.forEach((section) => observer.observe(section));
@@ -68,26 +56,44 @@ export default function Navbar() {
   // Smooth scrolling for same-page section links
   const handleSectionClick = (
     e: React.MouseEvent<HTMLAnchorElement>,
-    href: string
+    href: string,
   ) => {
+    // Close mobile menu and dropdown
+    setMobileOpen(false);
+    setActiveDropdown(null);
+
+    // Unlock body scrolling immediately
+    document.body.style.overflow = "";
+
+    // Allow normal navigation for page links
     if (!href.startsWith("#")) return;
 
-    const target = document.querySelector(href);
+    const target = document.getElementById(href.substring(1));
 
     if (!target) return;
 
     e.preventDefault();
 
-    target.scrollIntoView({
-      behavior: "smooth",
-      block: "start",
-    });
-
     setActiveSection(href);
-    setMobileOpen(false);
-    setActiveDropdown(null);
 
-    window.history.replaceState(null, "", href);
+    // Wait for mobile menu closing animation
+    setTimeout(
+      () => {
+        const header = document.querySelector("header");
+        const headerHeight = header?.offsetHeight || 90;
+
+        const targetPosition =
+          target.getBoundingClientRect().top + window.scrollY - headerHeight;
+
+        window.scrollTo({
+          top: targetPosition,
+          behavior: "smooth",
+        });
+
+        window.history.replaceState(null, "", href);
+      },
+      mobileOpen ? 350 : 0,
+    );
   };
 
   // Close mobile menu when route changes
@@ -116,7 +122,7 @@ export default function Navbar() {
       item.submenu?.some(
         (subItem) =>
           currentPath === subItem.href ||
-          currentPath.startsWith(`${subItem.href}/`)
+          currentPath.startsWith(`${subItem.href}/`),
       )
     );
   };
@@ -173,9 +179,7 @@ export default function Navbar() {
                   aria-current={isActive ? "page" : undefined}
                   aria-haspopup={item.submenu ? "true" : undefined}
                   aria-expanded={
-                    item.submenu
-                      ? activeDropdown === item.label
-                      : undefined
+                    item.submenu ? activeDropdown === item.label : undefined
                   }
                   className={`group relative flex items-center gap-1.5 whitespace-nowrap py-3 text-[15px] font-medium transition-colors duration-300 xl:text-[17px] ${
                     isActive
@@ -207,37 +211,36 @@ export default function Navbar() {
 
                 {/* DESKTOP DROPDOWN */}
                 <AnimatePresence>
-                  {item.submenu &&
-                    activeDropdown === item.label && (
-                      <motion.div
-                        initial={{ opacity: 0, y: 12, scale: 0.98 }}
-                        animate={{ opacity: 1, y: 0, scale: 1 }}
-                        exit={{ opacity: 0, y: 8, scale: 0.98 }}
-                        transition={{ duration: 0.22 }}
-                        className="absolute left-1/2 top-full w-[260px] -translate-x-1/2 border-t-2 border-[#26382D] bg-white p-2 shadow-[0_16px_50px_rgba(0,0,0,0.12)]"
-                      >
-                        {item.submenu.map((subItem, index) => (
-                          <motion.div
-                            key={subItem.label}
-                            initial={{ opacity: 0, x: -8 }}
-                            animate={{ opacity: 1, x: 0 }}
-                            transition={{ delay: index * 0.045 }}
+                  {item.submenu && activeDropdown === item.label && (
+                    <motion.div
+                      initial={{ opacity: 0, y: 12, scale: 0.98 }}
+                      animate={{ opacity: 1, y: 0, scale: 1 }}
+                      exit={{ opacity: 0, y: 8, scale: 0.98 }}
+                      transition={{ duration: 0.22 }}
+                      className="absolute left-1/2 top-full w-[260px] -translate-x-1/2 border-t-2 border-[#26382D] bg-white p-2 shadow-[0_16px_50px_rgba(0,0,0,0.12)]"
+                    >
+                      {item.submenu.map((subItem, index) => (
+                        <motion.div
+                          key={subItem.label}
+                          initial={{ opacity: 0, x: -8 }}
+                          animate={{ opacity: 1, x: 0 }}
+                          transition={{ delay: index * 0.045 }}
+                        >
+                          <Link
+                            href={subItem.href}
+                            onClick={() => setActiveDropdown(null)}
+                            className="group flex items-center justify-between px-4 py-3 text-sm text-neutral-700 transition-colors hover:bg-[#26382D]/[0.05] hover:text-[#26382D]"
                           >
-                            <Link
-                              href={subItem.href}
-                              onClick={() => setActiveDropdown(null)}
-                              className="group flex items-center justify-between px-4 py-3 text-sm text-neutral-700 transition-colors hover:bg-[#26382D]/[0.05] hover:text-[#26382D]"
-                            >
-                              {subItem.label}
-                              <ArrowDownRight
-                                size={16}
-                                className="opacity-0 transition-all duration-200 group-hover:translate-x-0.5 group-hover:translate-y-0.5 group-hover:opacity-100"
-                              />
-                            </Link>
-                          </motion.div>
-                        ))}
-                      </motion.div>
-                    )}
+                            {subItem.label}
+                            <ArrowDownRight
+                              size={16}
+                              className="opacity-0 transition-all duration-200 group-hover:translate-x-0.5 group-hover:translate-y-0.5 group-hover:opacity-100"
+                            />
+                          </Link>
+                        </motion.div>
+                      ))}
+                    </motion.div>
+                  )}
                 </AnimatePresence>
               </div>
             );
@@ -308,7 +311,6 @@ export default function Navbar() {
         </button>
       </nav>
 
-     
       <AnimatePresence>
         {mobileOpen && (
           <motion.div
@@ -351,17 +353,14 @@ export default function Navbar() {
                           aria-expanded={activeDropdown === item.label}
                           onClick={() =>
                             setActiveDropdown(
-                              activeDropdown === item.label
-                                ? null
-                                : item.label
+                              activeDropdown === item.label ? null : item.label,
                             )
                           }
                           className="flex h-10 w-10 items-center justify-center text-[#26382D]"
                         >
                           <motion.span
                             animate={{
-                              rotate:
-                                activeDropdown === item.label ? 180 : 0,
+                              rotate: activeDropdown === item.label ? 180 : 0,
                             }}
                           >
                             <ChevronDown size={19} />
@@ -371,38 +370,36 @@ export default function Navbar() {
                     </div>
 
                     <AnimatePresence>
-                      {item.submenu &&
-                        activeDropdown === item.label && (
-                          <motion.div
-                            initial={{ height: 0, opacity: 0 }}
-                            animate={{ height: "auto", opacity: 1 }}
-                            exit={{ height: 0, opacity: 0 }}
-                            className="overflow-hidden"
-                          >
-                            <div className="mb-3 ml-3 border-l-2 border-[#26382D]/20 pl-4">
-                              {item.submenu.map((subItem) => (
-                                <Link
-                                  key={subItem.label}
-                                  href={subItem.href}
-                                  onClick={() => {
-                                    setMobileOpen(false);
-                                    setActiveDropdown(null);
-                                  }}
-                                  className="flex items-center justify-between py-3 text-sm text-neutral-600 transition-colors hover:text-[#26382D]"
-                                >
-                                  {subItem.label}
-                                  <ArrowRight size={15} />
-                                </Link>
-                              ))}
-                            </div>
-                          </motion.div>
-                        )}
+                      {item.submenu && activeDropdown === item.label && (
+                        <motion.div
+                          initial={{ height: 0, opacity: 0 }}
+                          animate={{ height: "auto", opacity: 1 }}
+                          exit={{ height: 0, opacity: 0 }}
+                          className="overflow-hidden"
+                        >
+                          <div className="mb-3 ml-3 border-l-2 border-[#26382D]/20 pl-4">
+                            {item.submenu.map((subItem) => (
+                              <Link
+                                key={subItem.label}
+                                href={subItem.href}
+                                onClick={() => {
+                                  setMobileOpen(false);
+                                  setActiveDropdown(null);
+                                }}
+                                className="flex items-center justify-between py-3 text-sm text-neutral-600 transition-colors hover:text-[#26382D]"
+                              >
+                                {subItem.label}
+                                <ArrowRight size={15} />
+                              </Link>
+                            ))}
+                          </div>
+                        </motion.div>
+                      )}
                     </AnimatePresence>
                   </motion.div>
                 );
               })}
 
-            
               <Link
                 href={navbarData.quoteButton.href}
                 onClick={() => setMobileOpen(false)}

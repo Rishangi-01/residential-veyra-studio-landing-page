@@ -1,4 +1,3 @@
-
 "use client";
 
 import Image from "next/image";
@@ -30,10 +29,8 @@ export default function OurTeamMembers() {
       className="relative w-full overflow-hidden bg-[#faf9f7] px-6 sm:px-10 lg:px-10 xl:px-12 py-6 sm:py-12 lg:py-16"
     >
       <div className="mx-auto max-w-[1600px]">
-
         {/* Team Slider */}
         <div className="relative flex items-center gap-3 sm:gap-4">
-
           {/* Previous Button */}
           <button
             type="button"
@@ -48,8 +45,8 @@ export default function OurTeamMembers() {
             <Swiper
               modules={[Navigation, Pagination, Autoplay, A11y]}
               navigation={{
-                prevEl: ".team-prev",
-                nextEl: ".team-next",
+                prevEl: ".team-prev, .team-prev-mobile",
+                nextEl: ".team-next, .team-next-mobile",
               }}
               pagination={{
                 el: ".team-pagination",
@@ -89,11 +86,8 @@ export default function OurTeamMembers() {
             >
               {teamMembersData.map((member, index) => (
                 <SwiperSlide key={member.name} className="h-auto">
-
                   <motion.article
-                    initial={
-                      reduceMotion ? false : { opacity: 0, y: 22 }
-                    }
+                    initial={reduceMotion ? false : { opacity: 0, y: 22 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true, amount: 0.2 }}
                     transition={{
@@ -102,7 +96,6 @@ export default function OurTeamMembers() {
                     }}
                     className="group h-full min-w-0 overflow-hidden bg-white shadow-[0_8px_35px_rgba(25,20,20,0.035)] transition-shadow duration-500 hover:shadow-[0_18px_45px_rgba(25,20,20,0.12)]"
                   >
-
                     {/* Member Image */}
                     <div className="relative aspect-[1.25/1] overflow-hidden bg-[#e9e3dc]">
                       <Image
@@ -118,7 +111,6 @@ export default function OurTeamMembers() {
 
                     {/* Member Details */}
                     <div className="px-5 pb-5 pt-4 sm:px-6 sm:pb-6">
-
                       <h3 className="font-serif text-2xl leading-tight tracking-tight text-[#17191c]">
                         {member.name}
                       </h3>
@@ -132,7 +124,6 @@ export default function OurTeamMembers() {
 
                       {/* Social Links */}
                       <div className="mt-5 flex items-center gap-3 text-[#858589]">
-
                         <a
                           href={member.linkedin}
                           target="_blank"
@@ -164,11 +155,9 @@ export default function OurTeamMembers() {
                         >
                           <FiMail size={19} />
                         </a>
-
                       </div>
                     </div>
                   </motion.article>
-
                 </SwiperSlide>
               ))}
             </Swiper>
@@ -182,15 +171,12 @@ export default function OurTeamMembers() {
           >
             <FiChevronRight size={22} />
           </button>
-
         </div>
 
         {/* Bottom Navigation */}
         <div className="mt-8 flex items-center justify-between sm:mt-10">
-
           {/* Mobile Controls */}
           <div className="flex gap-2 lg:hidden">
-
             <button
               type="button"
               className="team-prev-mobile flex h-10 w-10 items-center justify-center rounded-full border border-[#26382D]/60 text-[#26382D] transition hover:bg-[#26382D] hover:text-white"
@@ -206,14 +192,11 @@ export default function OurTeamMembers() {
             >
               <FiChevronRight size={21} />
             </button>
-
           </div>
 
           {/* Pagination */}
           <div className="team-pagination ml-auto flex items-center justify-center gap-2" />
-
         </div>
-
       </div>
 
       {/* Swiper Custom Styling */}
