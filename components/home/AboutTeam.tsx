@@ -13,7 +13,7 @@ export default function AboutTeam() {
     <section className="relative isolate overflow-hidden bg-[#faf9f7] w-[100%] lg:mt-[35px]">
       <div className="mx-auto grid min-h-[390px] max-w-[1600px] grid-cols-1 lg:min-h-[330px] lg:grid-cols-[1.1fr_1fr]">
 
-        <div className="relative z-10 flex flex-col justify-center px-6 pb-12 pt-16 sm:px-10 sm:pb-14 sm:pt-20 lg:px-12 lg:py-6 xl:px-[6.5%]">
+        <div className="relative z-10 flex flex-col justify-center pb-12 pt-16 sm:pb-14 sm:pt-20 py-6 sm:py-12 lg:py-16 px-6 sm:px-10 lg:px-10 xl:px-12">
 
           <motion.div
             initial={reduceMotion ? false : { opacity: 0, y: 12 }}
@@ -123,7 +123,6 @@ export default function AboutTeam() {
         </div>
       </div>
 
-      <div className="h-[3px] w-full bg-[#e9e4df]" />
     </section>
   );
 }

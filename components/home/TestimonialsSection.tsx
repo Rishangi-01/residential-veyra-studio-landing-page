@@ -1,4 +1,3 @@
-
 "use client";
 
 import Image from "next/image";
@@ -19,15 +18,13 @@ export default function TestimonialsSection() {
   const active = testimonials[activeIndex];
 
   const previous = useCallback(() => {
-    setActiveIndex((index) =>
-      (index - 1 + testimonials.length) % testimonials.length
+    setActiveIndex(
+      (index) => (index - 1 + testimonials.length) % testimonials.length,
     );
   }, []);
 
   const next = useCallback(() => {
-    setActiveIndex((index) =>
-      (index + 1) % testimonials.length
-    );
+    setActiveIndex((index) => (index + 1) % testimonials.length);
   }, []);
 
   useEffect(() => {
@@ -59,11 +56,10 @@ export default function TestimonialsSection() {
       aria-label="Client testimonials"
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
-      className="relative overflow-hidden bg-[#fdfcfb] px-5 py-12 sm:px-8 sm:py-16 lg:px-12 lg:py-16"
+      className="relative overflow-hidden bg-[#fdfcfb] px-6 sm:px-10 lg:px-10 xl:px-12 py-6 sm:py-12 lg:py-16"
     >
-      <div className="mx-auto grid max-w-[1450px] items-center gap-12 lg:grid-cols-[1.12fr_0.88fr] lg:gap-14 xl:gap-20">
-
-        <div className="relative min-w-0">
+      <div className="mx-auto grid max-w-[1600px] items-center gap-12 lg:grid-cols-[1.12fr_0.88fr] lg:gap-14 xl:gap-20">
+        <div className="relative min-w-0 gap-8">
           <motion.div
             initial={reduceMotion ? false : { opacity: 0, x: -18 }}
             whileInView={{ opacity: 1, x: 0 }}
@@ -77,7 +73,20 @@ export default function TestimonialsSection() {
             <span className="h-px w-16 bg-[#2f6343]" />
           </motion.div>
 
-          <div className="relative min-h-[230px] sm:min-h-[220px] lg:min-h-[245px]">
+          <motion.h1
+            initial={reduceMotion ? false : { opacity: 0, y: 28 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{
+              duration: 0.85,
+              delay: 0.12,
+              ease: [0.22, 1, 0.36, 1],
+            }}
+            className="max-w-[650px] mb-5 font-serif text-[clamp(2.8rem,6vw,4rem)] font-medium leading-[0.91] tracking-[-0.055em] text-[#111a20]"
+          >
+            <span className="text-[#26382D]">{homeTestimonialsData.titleHighlight}</span>
+          </motion.h1>
+
+          <div className="relative min-h-[130px] sm:min-h-[220px] lg:min-h-[145px] mb-5">
             <AnimatePresence mode="wait" initial={false}>
               <motion.blockquote
                 key={activeIndex}
@@ -89,15 +98,13 @@ export default function TestimonialsSection() {
                   duration: 0.45,
                   ease: [0.22, 1, 0.36, 1],
                 }}
-                className="font-serif text-[clamp(1.65rem,3vw,2.45rem)] leading-[1.28] tracking-[-0.035em] text-[#17191d]"
+                className="font-serif text-[clamp(1.45rem,3vw,1.3rem)] leading-[1.28] tracking-[-0.035em] text-[#17191d]"
               >
                 <span aria-hidden="true">&ldquo;</span>
                 {active.quote.split("Veyra Studio").length > 1 &&
                 activeIndex === 0 ? (
                   <>
-                    <span className="text-[#26382D]">
-                      Veyra Studio
-                    </span>
+                    <span className="text-[#26382D]">Veyra Studio</span>
                     {active.quote.split("Veyra Studio")[1]}
                   </>
                 ) : (
@@ -168,7 +175,10 @@ export default function TestimonialsSection() {
             </div>
           </div>
 
-          <div className="mt-7 flex items-center gap-2" aria-label={`Testimonial ${activeIndex + 1} of ${testimonials.length}`}>
+          <div
+            className="mt-7 flex items-center gap-2"
+            aria-label={`Testimonial ${activeIndex + 1} of ${testimonials.length}`}
+          >
             {testimonials.map((item, index) => (
               <button
                 key={item.name}
@@ -210,14 +220,14 @@ export default function TestimonialsSection() {
                 alt={`Architectural project associated with ${active.name}'s testimonial`}
                 fill
                 sizes="(max-width: 1023px) 100vw, 45vw"
-                className="object-contain object-center transition-transform duration-700 hover:scale-[1.015]"
+                className="object-contain object-center transition-transform h-100 duration-700 hover:scale-[1.015]"
               />
             </motion.div>
           </AnimatePresence>
 
           {/* <div className="pointer-events-none absolute inset-y-0 left-0 hidden w-px bg-[#d8d3cf] lg:block" /> */}
 
-          <div className="pointer-events-none absolute bottom-3 right-3 flex h-10 w-10 items-center justify-center rounded-full border border-white/50 bg-white/65 text-[#26382D] backdrop-blur-sm sm:bottom-5 sm:right-5">
+          <div className="pointer-events-none absolute bottom-3 right-3 flex h-10 w-10 items-center justify-center rounded-full border border-white/50 bg-white/65 text-[#26382D] backdrop-blur-sm sm:bottom-15 sm:right-5">
             <Quote size={17} strokeWidth={1.4} />
           </div>
         </motion.div>

@@ -236,10 +236,6 @@ export default function ProjectsSection() {
                           {project.title}
                           <span className="block">in {project.location}</span>
                         </motion.h3>
-
-                        <span className="mt-4 inline-flex text-[#26382D] transition-transform duration-300 group-hover:translate-x-2">
-                          <FaLongArrowAltRight size={21} strokeWidth={1.5} />
-                        </span>
                       </div>
 
                       <div className="absolute bottom-7 right-6 hidden translate-y-2 text-right opacity-0 transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100 lg:block">

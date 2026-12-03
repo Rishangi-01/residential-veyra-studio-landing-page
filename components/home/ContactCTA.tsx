@@ -27,7 +27,7 @@ export default function ContactCTA() {
             duration: 0.85,
             ease: [0.22, 1, 0.36, 1],
           }}
-          className="relative flex items-center px-7 py-14 sm:px-12 sm:py-16 lg:px-[clamp(3rem,7.5vw,8rem)] lg:py-15"
+          className="relative flex items-center px-6 sm:px-10 lg:px-10 xl:px-12 py-6 sm:py-12 lg:py-16"
         >
           {/* Subtle background detail */}
           <div

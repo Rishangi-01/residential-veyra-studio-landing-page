@@ -28,7 +28,7 @@ export default function ProcessSection() {
   return (
     <section
       id="process"
-      className="relative isolate overflow-hidden bg-[#fdfcfb] px-5 py-12 sm:px-8 sm:py-12 lg:px-12 lg:py-16"
+      className="relative isolate overflow-hidden bg-[#fdfcfb] px-6 sm:px-10 lg:px-10 xl:px-12 py-6 sm:py-12 lg:py-16 w-full"
     >
       {/* Subtle architectural background */}
       <div
@@ -36,7 +36,7 @@ export default function ProcessSection() {
         aria-hidden="true"
       />
 
-      <div className="mx-auto max-w-[1450px]">
+      <div className="mx-auto max-w-[1600px]">
         {/* Header */}
         <motion.div
           initial={reduceMotion ? false : { opacity: 0, y: 24 }}

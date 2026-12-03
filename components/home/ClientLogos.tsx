@@ -10,9 +10,9 @@ export default function ClientLogos() {
   return (
     <section
       aria-label="Our clients and partners"
-      className="overflow-hidden border-y border-black/[0.035] bg-white px-5 py-10 sm:px-8 sm:py-12 lg:px-12 lg:py-14 w-[100%]"
+      className="overflow-hidden border-y border-black/[0.035] bg-white px-6 sm:px-10 lg:px-10 xl:px-12 py-6 sm:py-12 lg:py-16 w-[100%]"
     >
-      <div className="mx-auto grid max-w-[1500px] grid-cols-2 items-center gap-x-5 gap-y-9 sm:grid-cols-3 sm:gap-x-8 sm:gap-y-10 lg:grid-cols-5 lg:gap-8">
+      <div className="mx-auto grid max-w-[1600px] grid-cols-2 items-center gap-x-5 gap-y-9 sm:grid-cols-3 sm:gap-x-8 sm:gap-y-10 lg:grid-cols-5 lg:gap-8">
         {clientLogos.map((client, index) => (
           <motion.div
             key={client.type}

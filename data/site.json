@@ -1855,6 +1855,7 @@
       },
       "testimonials": {
         "eyebrow": "Clients Love Us",
+        "titleHighlight": "What Our Clients Say",
         "items": [
           {
             "quote": "Veyra Studio brought our vision to life with incredible attention to detail, creativity and professionalism. The entire experience was seamless from concept to completion.",
@@ -2168,7 +2169,7 @@
           "sendMessageEyebrow": "Send a Message",
           "titleFirst": "Get In",
           "titleHighlight": "Touch",
-          "description": "Fill out the form below and our team will get back to you as soon as possible.",
+          "description": "Fill out the form, and we’ll get back to you soon.",
           "fields": {
             "fullName": {
               "label": "Full Name",

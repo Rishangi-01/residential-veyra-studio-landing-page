@@ -57,8 +57,8 @@ export default function HeroSection() {
         }
       }}
     >
-      <div className="mx-auto grid max-w-[1800px] grid-cols-1 lg:grid-cols-[1.03fr_0.97fr]">
-        <div className="relative flex min-h-[280px] flex-col justify-center px-6 pb-8 pt-12 sm:px-10 sm:pb-16 sm:pt-20 md:px-14 lg:min-h-[660px] lg:px-12 lg:py-20 xl:px-20">
+      <div className="mx-auto grid max-w-[1600px] grid-cols-1 lg:grid-cols-[1.03fr_0.97fr]">
+        <div className="relative flex min-h-[280px] flex-col justify-center pb-8 pt-12 sm:pb-16 sm:pt-20 lg:min-h-[660px] lg:py-20 px-6 sm:px-10 lg:px-10 xl:px-12">
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}

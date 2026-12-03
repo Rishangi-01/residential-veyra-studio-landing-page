@@ -72,7 +72,7 @@ function Icon({
 }
 
 const inputClass =
-  "mt-2.5 w-full min-w-0 rounded-sm border border-[#e6e3e0] bg-white/90 px-3.5 py-3 text-sm text-[#25252a] outline-none transition duration-300 placeholder:text-[#a0a0a5] hover:border-[#c9b0b4] focus:border-[#26382D] focus:ring-2 focus:ring-[#26382D]/10";
+  "mt-2.5 w-full min-w-0 rounded-sm border border-[#e6e3e0] bg-white/90 px-3.5 py-2 text-sm text-[#25252a] outline-none transition duration-300 placeholder:text-[#a0a0a5] hover:border-[#c9b0b4] focus:border-[#26382D] focus:ring-2 focus:ring-[#26382D]/10";
 
 const labelClass =
   "block text-sm font-medium text-[#24242a]";
@@ -110,8 +110,7 @@ export default function ContactFormSection() {
     setIsSubmitting(true);
     setSubmitted(false);
 
-    // Frontend demonstration only.
-    // Connect your API here to send the actual enquiry.
+   
     await new Promise((resolve) => setTimeout(resolve, 500));
 
     setSubmitted(true);
@@ -121,17 +120,17 @@ export default function ContactFormSection() {
 
   return (
     <section
-      id="contact-form"
+      id="contact"
       aria-label={data.ariaLabel}
-      className="overflow-hidden bg-white py-12 sm:py-16 lg:pb-16 lg:pt-12 w-[100%]"
+      className="overflow-hidden bg-white py-6 sm:py-12 lg:py-16 lg:pb-16 lg:pt-12 w-[100%]"
     >
-      <div className="mx-auto grid w-full max-w-[1600px] grid-cols-1 items-start gap-10 px-5 sm:px-8 md:px-10 lg:grid-cols-[1.04fr_0.96fr] lg:gap-10 lg:px-[3.8%] xl:gap-12 xl:px-[5%]">
+      <div className="mx-auto grid w-full max-w-[1600px] grid-cols-1 items-start gap-10 lg:grid-cols-[1.04fr_0.96fr] lg:gap-10 lg:px-[3.8%] xl:gap-12 px-6 sm:px-10 lg:px-10 xl:px-12">
 
         <motion.div
           {...animation()}
           className="min-w-0 border border-[#efebe6] bg-[#fbf9f6] p-5 shadow-[0_5px_30px_rgba(30,20,10,0.025)] sm:p-8 md:p-10 xl:p-11"
         >
-          <div className="mb-5 flex items-center gap-5 sm:mb-6">
+          <div className="mb-3 flex items-center gap-5 sm:mb-3">
             <span className="text-xs font-bold uppercase tracking-[0.14em] text-[#26382D] sm:text-sm">
               {data.sendMessageEyebrow}
             </span>
@@ -142,12 +141,12 @@ export default function ContactFormSection() {
             {data.titleFirst} <span className="text-[#26382D]">{data.titleHighlight}</span>
           </h2>
 
-          <p className="mt-4 max-w-[510px] text-base leading-7 text-[#85858d]">
+          <p className="mt-2 max-w-[510px] text-base leading-7 text-[#85858d]">
             {data.description}
           </p>
 
-          <form onSubmit={handleSubmit} className="mt-7 space-y-5 sm:mt-8 sm:space-y-6">
-            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-5">
+          <form onSubmit={handleSubmit} className="mt-5 space-y-3 sm:mt-5 sm:space-y-4">
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-3">
               <motion.div {...animation(0.05)}>
                 <label htmlFor="contact-name" className={labelClass}>
                   {data.fields.fullName.label} <span className="text-[#26382D]">*</span>
@@ -220,20 +219,7 @@ export default function ContactFormSection() {
               </motion.div>
             </div>
 
-            <motion.div {...animation(0.25)}>
-              <label htmlFor="project-location" className={labelClass}>
-                {data.fields.location.label}
-              </label>
-              <input
-                id="project-location"
-                name="projectLocation"
-                type="text"
-                placeholder={data.fields.location.placeholder}
-                className={inputClass}
-                maxLength={200}
-              />
-            </motion.div>
-
+           
             <motion.div {...animation(0.3)}>
               <label htmlFor="contact-message" className={labelClass}>
                 {data.fields.message.label} <span className="text-[#26382D]">*</span>
@@ -243,7 +229,7 @@ export default function ContactFormSection() {
                 name="message"
                 rows={4}
                 placeholder={data.fields.message.placeholder}
-                className={`${inputClass} min-h-[125px] resize-y sm:min-h-[140px]`}
+                className={`${inputClass} min-h-[100px] resize-y sm:min-h-[110px]`}
                 required
                 maxLength={5000}
               />
@@ -255,7 +241,7 @@ export default function ContactFormSection() {
                 disabled={isSubmitting}
                 whileHover={reduceMotion ? undefined : { scale: 1.02 }}
                 whileTap={reduceMotion ? undefined : { scale: 0.98 }}
-                className="group inline-flex min-h-[60px] w-full items-center justify-between gap-6 bg-[#26382D] px-5 py-3 text-white shadow-sm transition-colors duration-300 hover:bg-[#385a45] disabled:cursor-wait disabled:opacity-70 sm:w-auto sm:min-w-[255px] sm:px-6"
+                className="group inline-flex min-h-[45px] w-full items-center justify-between gap-4 bg-[#26382D] px-5 py-2 text-white shadow-sm transition-colors duration-300 hover:bg-[#385a45] disabled:cursor-wait disabled:opacity-70 sm:w-auto sm:min-w-[235px] sm:px-6"
               >
                 <span className="text-sm font-medium sm:text-base">
                   {isSubmitting ? data.submittingLabel : data.submitLabel}
@@ -298,7 +284,7 @@ export default function ContactFormSection() {
 
           <motion.div
             {...animation(0.18)}
-            className="group relative isolate h-[270px] overflow-hidden rounded-lg border border-[#ece8e4] bg-[#edf2f5] sm:h-[330px] lg:h-[315px] xl:h-[570px]"
+            className="group relative isolate h-[270px] overflow-hidden rounded-lg border border-[#ece8e4] bg-[#edf2f5] sm:h-[330px] lg:h-[315px] xl:h-[420px]"
           >
             <iframe
               title={data.mapTitle}
@@ -328,77 +314,7 @@ export default function ContactFormSection() {
             </div>
           </motion.div>
 
-          {/* OFFICE DETAILS */}
-          {/* <motion.div {...animation(0.25)}>
-            <div className="mb-5 flex items-center gap-5">
-              <span className="text-xs font-bold uppercase tracking-[0.14em] text-[#26382D] sm:text-sm">
-                {data.officeEyebrow}
-              </span>
-              <span className="h-[2px] w-16 bg-[#26382D]/50 sm:w-20" />
-            </div>
-
-            <div className="grid grid-cols-1 items-start gap-6 sm:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] sm:gap-6">
-              <motion.div
-                whileHover={reduceMotion ? undefined : { scale: 1.015 }}
-                className="relative h-[230px] overflow-hidden rounded-sm bg-[#eee7df] sm:h-[230px] lg:h-[210px] xl:h-[225px]"
-              >
-                <Image
-                  src={data.officeImage}
-                  alt={data.officeImageAlt}
-                  fill
-                  sizes="(max-width: 639px) 100vw, (max-width: 1023px) 45vw, 24vw"
-                  className="object-cover transition-transform duration-700 hover:scale-105"
-                />
-              </motion.div>
-
-              <div className="min-w-0 sm:border-l sm:border-[#e8e4e0] sm:pl-6">
-                <h3 className="font-serif text-2xl tracking-tight text-[#17171b]">
-                  {data.studioName}
-                </h3>
-
-                <address className="mt-1 not-italic text-sm leading-[1.7] text-[#77777e]">
-                  {data.addressLines[0]}
-                  <br />
-                  {data.addressLines[1]}
-                </address>
-
-                <div className="mt-4 space-y-3">
-                  <a
-                    href={data.phoneHref}
-                    className="group flex items-center gap-3 text-sm text-[#5d5d64] transition-colors hover:text-[#26382D]"
-                  >
-                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#26382D] text-white transition-transform group-hover:scale-105">
-                      <Icon name="phone" className="h-4 w-4" />
-                    </span>
-                    <span>{data.phone}</span>
-                  </a>
-
-                  <a
-                    href={data.emailHref}
-                    className="group flex items-center gap-3 text-sm text-[#5d5d64] transition-colors hover:text-[#26382D]"
-                  >
-                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#26382D] text-white transition-transform group-hover:scale-105">
-                      <Icon name="mail" className="h-4 w-4" />
-                    </span>
-                    <span className="break-all">
-                      {data.email}
-                    </span>
-                  </a>
-
-                  <div className="flex items-start gap-3 text-sm leading-6 text-[#5d5d64]">
-                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#26382D] text-white">
-                      <Icon name="clock" className="h-4 w-4" />
-                    </span>
-                    <span>
-                      {data.hours[0]}
-                      <br />
-                      {data.hours[1]}
-                    </span>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </motion.div> */}
+         
         </div>
       </div>
     </section>

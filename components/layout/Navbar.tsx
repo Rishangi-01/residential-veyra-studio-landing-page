@@ -130,7 +130,7 @@ export default function Navbar() {
     >
       <nav
         aria-label="Main navigation"
-        className="mx-auto flex min-h-[86px] max-w-[1720px] items-center justify-between gap-6 px-5 py-3 sm:px-8 lg:min-h-[90px] lg:px-12 xl:px-[4.5%]"
+        className="mx-auto flex min-h-[86px] max-w-[1600px] items-center justify-between gap-6 py-3 lg:min-h-[90px] px-6 sm:px-10 lg:px-10 xl:px-12"
       >
         {/* LOGO */}
         <Link
@@ -148,7 +148,7 @@ export default function Navbar() {
               alt="Veyra Studio — Architecture, Interiors, Design"
               width={300}
               height={68}
-              className="h-auto w-[205px] object-contain sm:w-[245px] lg:w-[300px]"
+              className="h-auto w-[220px] object-contain sm:w-[245px] lg:w-[280px]"
             />
           </motion.div>
         </Link>

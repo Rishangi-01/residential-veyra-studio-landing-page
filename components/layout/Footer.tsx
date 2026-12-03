@@ -59,7 +59,7 @@ export default function Footer() {
         <div className="absolute inset-0 -z-10" />
         <div className="absolute inset-0 -z-10" />
 
-        <div className="mx-auto max-w-[1600px] px-6 pb-12 pt-14 sm:px-10 sm:pb-14 sm:pt-16 lg:px-12 lg:pb-14 lg:pt-20">
+        <div className="mx-auto max-w-[1600px] pb-12 pt-14 sm:pb-14 sm:pt-16 px-6 sm:px-10 lg:px-10 xl:px-12 lg:pb-14 lg:pt-20">
           <motion.div
             variants={reveal}
             initial={reduceMotion ? false : "hidden"}
@@ -69,10 +69,10 @@ export default function Footer() {
               duration: 0.7,
               ease: [0.22, 1, 0.36, 1],
             }}
-            className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-[1.35fr_0.85fr_1.05fr_1.45fr] lg:gap-8 xl:gap-12"
+            className="grid grid-cols-2 gap-10 sm:grid-cols-2 lg:grid-cols-[1.35fr_0.85fr_1.05fr_1.45fr] lg:gap-8 xl:gap-12"
           >
             {/* Brand column */}
-            <div className="min-w-0">
+            <div className="min-w-0 col-span-2 lg:col-span-1">
               <Link
                 href="/"
                 aria-label="Veyra Studio homepage"
@@ -148,7 +148,7 @@ export default function Footer() {
             ))}
 
             
-            <div className="min-w-0 lg:border-l lg:border-white/10 lg:pl-7">
+            <div className="min-w-0 lg:border-l lg:border-white/10 lg:pl-7 col-span-2 lg:col-span-1">
               <h2 className="font-serif text-[19px] text-white sm:text-xl">
                 {footerData.contactTitle}
               </h2>

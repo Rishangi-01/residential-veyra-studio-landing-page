@@ -163,6 +163,7 @@ export type TestimonialItem = {
 
 export type TestimonialsSectionData = {
   eyebrow: string;
+  titleHighlight: string;
   items: TestimonialItem[];
 };
 
