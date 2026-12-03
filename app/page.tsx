@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import Image from "next/image";
 import HeroSection from "@/components/home/HeroSection";
 import AboutSection from "@/components/home/AboutSection";
@@ -20,7 +21,16 @@ export default function Home() {
       <ProjectsSection />
       <ProcessSection />
       <AboutTeam />
-      <OurTeamMembers />
+      <Suspense
+        fallback={
+          <div
+            aria-hidden="true"
+            className="min-h-[520px] w-full bg-[#faf9f7] sm:min-h-[560px] lg:min-h-[580px]"
+          />
+        }
+      >
+        <OurTeamMembers />
+      </Suspense>
       <TestimonialsSection />
       <ContactFormSection />
     </div>
